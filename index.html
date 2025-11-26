@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIZZ STORE - Jual Layanan Digital Berkualitas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner-large"></div>
+            <h3>Mengarahkan ke WhatsApp...</h3>
+            <p>Harap tunggu sebentar</p>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6282130455080" class="whatsapp-float" target="_blank" title="Chat dengan kami di WhatsApp">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNNDE0LjMgMjUwLjJjLS43LTEwMS4xLTgzLjEtMTgyLjYtMTg0LjUtMTgyLjZDMzEuMiA2Ny42IDAgOTguOCAwIDE0MS4xYzAgMjUuNiA2LjcgNDkuNyAxOC40IDcwLjVsLTI0IDg5LjEgODkuMy0yMy44YzE5LjcgMTAuNSA0Mi4xIDE2LjQgNjUuMyAxNi40IDEwMS4zIDAgMTgzLjktODEuNSAxODQuNi0xODIuNnptLTE4NC42LTE0NGM3OS44IDAgMTQ0LjcgNjQuOSAxNDQuNyAxNDQuNyAwIDMuMi0uMSA2LjQtLjIgOS41YTExLjcgMTEuNyAwIDAgMC0yLjIgNi4xYy0uNyAzLjUtNC4xIDYuMS03LjcgNi4xaC00Ni43Yy0zLjYgMC03LjEtMi42LTcuNy02LjFhMTEuNyAxMScyIDAgMCAwLTIuMi02LjFjLS4xLTMuMS0uMi02LjMtLjItOS41IDAtNzkuOC02NC45LTE0NC43LTE0NC43LTE0NC43eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zMjkuNyAyNTcuOWMtNS4zLTIuOC0zMS4zLTE1LjQtMzYuMS0xNy4yLTQuOC0xLjgtOC4zLTIuNy0xMS43IDIuNy0zLjQgNS40LTEzLjMgMTcuMi0xNi4zIDIwLjYtMyAzLjQtNi4xIDMuOS0xMS43IDIuNy00OC45LTE0LjUtODkuNy00OS40LTg5LjctMTAxLjMgMC0xMS4xIDEuNy0yMS44IDUuMS0zMS43bDQwLjEtNDAuMWM0LjItNC4yIDExLTMuNiAxNS4yIDEuNCAxNy4xIDIwLjkgMjcuNCA0Ny4xIDMwLjEgNzQuNyAyLjcgMjcuNi0zLjYgNTQuNy0xNy45IDc4LjFsLTEuNyAxLjdjMTguNyAzNS4xIDU4LjIgNTkuNyAxMDMuMyA5Ny43IDExLjEgMCAyMS44LTEuNyAzMS43LTUuMWw0MC4xIDQwLjFjMi4xIDIuMSAzLjMgNSAzLjMgOC4xIDAgMy4xLTEuMiA2LTMuMyA4LjFsLTM1LjMgMzUuM2MtMi4xIDIuMS01IDMuMy04LjEgMy4zLTMuMSAwLTYtMS4yLTguMS0zLjNsLTQwLjEtNDAuMWMtOS45IDMuNC0yMC42IDUuMS0zMS43IDUuMS00NC4yIDAtODMuNS0yNC4yLTEwMi45LTU5LjF6Ii8+PC9zdmc+" alt="WhatsApp">
+    </a>
+
+    <!-- Telegram Widget -->
+    <a href="https://t.me/RizzStoreID" class="telegram-widget" target="_blank" title="Chat dengan kami di Telegram">
+        <i class="fab fa-telegram"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div class="toast-content">
+            <div class="toast-title">Success</div>
+            <div class="toast-message">Pesanan berhasil dikirim!</div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="quick-view-modal" id="quickViewModal">
+        <div class="quick-view-content">
+            <span class="close-quick-view" id="closeQuickView">&times;</span>
+            <div class="quick-view-body">
+                <div class="quick-view-image">
+                    <img id="quickViewImage" src="" alt="">
+                </div>
+                <div class="quick-view-info">
+                    <h2 id="quickViewName">Nama Produk</h2>
+                    <p id="quickViewDesc">Deskripsi produk</p>
+                    <div class="quick-view-price" id="quickViewPrice">Harga: Rp 0</div>
+                    
+                    <!-- Rating -->
+                    <div class="product-rating">
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(4.5/5 dari 120 ulasan)</span>
+                    </div>
+                    
+                    <!-- Stock Info -->
+                    <div class="stock-info">
+                        <span class="stock-available">Stok tersedia</span>
+                    </div>
+                    
+                    <!-- WhatsApp Order Button -->
+                    <a href="#" class="whatsapp-order-btn" id="whatsappOrderBtn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="hamburger-menu" id="hamburgerMenu">
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line"></div>
+                </div>
+                
+                <div class="logo">
+                    <h1>RIZZ <span>STORE</span></h1>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#home">Beranda</a>
+                    <a href="#products">Produk</a>
+                    <a href="#testimonials">Testimoni</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Kontak</a>
+                </nav>
+                
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="thanks-message">
+                        <h3>Terima Kasih</h3>
+                        <p>Kami ingin mengucapkan terima kasih sebesar-besarnya kepada:</p>
+                        <p><span class="highlight">RIZZ</span> - yang telah membuat website ini dengan penuh dedikasi dan keahlian.</p>
+                        <p><span class="highlight">Sakti Store</span> - yang telah mempromosikan website ini dengan sangat baik.</p>
+                        <p>Semoga kolaborasi ini membawa manfaat bagi semua pihak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Photo Slideshow Section -->
+    <section class="photo-slideshow">
+        <div class="photo-slides">
+            <div class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Digital Services">
+                <div class="slide-content">
+                    <h3>Layanan Digital Terbaik</h3>
+                    <p>Solusi lengkap untuk kebutuhan digital bisnis Anda</p>
+                </div>
+            </div>
+            
+            <div class="photo-slide">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80" alt="Web Development">
+                <div class="slide-content">
+                    <h3>Website Profesional</h3>
+                    <p>Buat website impian Anda dengan tim profesional kami</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="photo-prev">❮</button>
+        <button class="photo-next">❯</button>
+        
+        <div class="photo-dots">
+            <span class="photo-dot active"></span>
+            <span class="photo-dot"></span>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Selamat Datang di RIZZ STORE</h2>
+            <p>Toko online terpercaya untuk berbagai layanan digital berkualitas dengan harga terjangkau. Dapatkan produk terbaik untuk kebutuhan digital Anda.</p>
+            <a href="#products" class="cta-button">Lihat Produk</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-text">Klien Puas</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-number" data-count="1200">0</div>
+                    <div class="stat-text">Proyek Selesai</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-text">Penghargaan</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-number" data-count="3">0</div>
+                    <div class="stat-text">Tahun Pengalaman</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Produk Kami</h2>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari produk...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Semua</button>
+                <button class="category-btn" data-category="website">Website</button>
+                <button class="category-btn" data-category="bot">Bot</button>
+                <button class="category-btn" data-category="jasa">Jasa</button>
+                <button class="category-btn" data-category="konsultasi">Konsultasi</button>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Produk 1: Website -->
+                <div class="product-card fade-in-up" data-category="website">
+                    <div class="wishlist-btn" data-product="Website Profesional">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-badge badge-popular">Populer</div>
+                    <div class="countdown-timer" data-countdown="2024-12-31">Penawaran khusus!</div>
+                    <div class="product-image" style="background-image: url('https://files.catbox.moe/pyzqi5.png')">
+                        <button class="quick-view-btn" data-product="Website Profesional">Lihat Cepat</button>
+                    </div>
+                    <div class="product-content">
+                        <h3>Website Profesional</h3>
+                        <p>Jasa pembuatan website profesional untuk bisnis, portfolio, atau toko online dengan desain modern dan responsif.</p>
+                        
+                        <!-- Rating -->
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(4.5/5 dari 120 ulasan)</span>
+                        </div>
+                        
+                        <!-- Stock Info -->
+                        <div class="stock-info">
+                            <span class="stock-low">Hanya 5 slot tersisa!</span>
+                        </div>
+                        
+                        <div class="product-price">Harga mulai dari 250-500K</div>
+                        <a href="#" class="whatsapp-order-btn" data-product="Website Profesional" data-price="0" data-desc="Jasa pembuatan website profesional untuk bisnis, portfolio, atau toko online dengan desain modern dan responsif.">Pesan Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Produk 2: Bot WhatsApp -->
+                <div class="product-card fade-in-up" data-category="bot">
+                    <div class="wishlist-btn" data-product="Bot WhatsApp">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-badge badge-new">Baru</div>
+                    <div class="product-image" style="background-image: url('https://files.catbox.moe/tz995e.png')">
+                        <button class="quick-view-btn" data-product="Bot WhatsApp">Lihat Cepat</button>
+                    </div>
+                    <div class="product-content">
+                        <h3>Bot WhatsApp</h3>
+                        <p>Bot WhatsApp otomatis untuk bisnis Anda, dapat menangani pesan, balasan otomatis, dan integrasi dengan sistem.</p>
+                        
+                        <!-- Rating -->
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(4.0/5 dari 85 ulasan)</span>
+                        </div>
+                        
+                        <!-- Stock Info -->
+                        <div class="stock-info">
+                            <span class="stock-available">Stok tersedia</span>
+                        </div>
+                        
+                        <div class="product-price">Rp 7.000</div>
+                        <a href="#" class="whatsapp-order-btn" data-product="Bot WhatsApp" data-price="7000" data-desc="Bot WhatsApp otomatis untuk bisnis Anda, dapat menangani pesan, balesan otomatis, dan integrasi dengan sistem.">Pesan Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Produk 3: Bot Telegram -->
+                <div class="product-card fade-in-up" data-category="bot">
+                    <div class="wishlist-btn" data-product="Bot Telegram">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-image" style="background-image: url('https://files.catbox.moe/enyjau.jpeg')">
+                        <button class="quick-view-btn" data-product="Bot Telegram">Lihat Cepat</button>
+                    </div>
+                    <div class="product-content">
+                        <h3>Bot Telegram</h3>
+                        <p>Bot Telegram untuk kontrol website, otomasi bisnis, dan integrasi sistem dengan fitur lengkap dan mudah dikontrol.</p>
+                        
+                        <!-- Rating -->
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-count">(5.0/5 dari 65 ulasan)</span>
+                        </div>
+                        
+                        <!-- Stock Info -->
+                        <div class="stock-info">
+                            <span class="stock-available">Stok tersedia</span>
+                        </div>
+                        
+                        <div class="product-price">Rp 10.000</div>
+                        <a href="#" class="whatsapp-order-btn" data-product="Bot Telegram" data-price="10000" data-desc="Bot Telegram untuk kontrol website, otomasi bisnis, dan integrasi sistem dengan fitur lengkap dan mudah dikontrol.">Pesan Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Produk 4: Jasa Pendirian PT -->
+                <div class="product-card fade-in-up" data-category="jasa">
+                    <div class="wishlist-btn" data-product="Jasa Pendirian PT">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-image" style="background-image: url('https://files.catbox.moe/jep4fy.jpeg')">
+                        <button class="quick-view-btn" data-product="Jasa Pendirian PT">Lihat Cepat</button>
+                    </div>
+                    <div class="product-content">
+                        <h3>OPEN PT</h3>
+                        <p>Jadilah Teman Paling Dekat Dengan Programer ( Rizz) Untuk Mendapatkan Banyak Benefit</p>
+                        
+                        <!-- Rating -->
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(3.5/5 dari 42 ulasan)</span>
+                        </div>
+                        
+                        <!-- Stock Info -->
+                        <div class="stock-info">
+                            <span class="stock-low">Terbatas!</span>
+                        </div>
+                        
+                        <div class="product-price">Rp 300.000</div>
+                        <a href="#" class="whatsapp-order-btn" data-product="Jasa Pendirian PT" data-price="300000" data-desc="Jadilah Teman Paling Dekat Dengan Programer ( Rizz) Untuk Mendapatkan Banyak Benefit">Pesan Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Produk 5: Konsultasi Pendidikan -->
+                <div class="product-card fade-in-up" data-category="konsultasi">
+                    <div class="wishlist-btn" data-product="Konsultasi Pendidikan">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-badge badge-sale">Spesial</div>
+                    <div class="product-image" style="background-image: url('https://files.catbox.moe/00lflm.png')">
+                        <button class="quick-view-btn" data-product="Konsultasi Pendidikan">Lihat Cepat</button>
+                    </div>
+                    <div class="product-content">
+                        <h3>Konsultasi Pendidikan</h3>
+                        <p>Layanan konsultasi Untuk mempermudah anda belajar tentang cara kerja fungsi dan lain lain.</p>
+                        
+                        <!-- Rating -->
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(4.5/5 dari 95 ulasan)</span>
+                        </div>
+                        
+                        <!-- Stock Info -->
+                        <div class="stock-info">
+                            <span class="stock-available">Stok tersedia</span>
+                        </div>
+                        
+                        <div class="product-price">Rp 120.000/Bulan</div>
+                        <a href="#" class="whatsapp-order-btn" data-product="Konsultasi Pendidikan" data-price="120000" data-desc="Layanan konsultasi Untuk mempermudah anda belajar tentang cara kerja fungsi dan lain lain.">Pesan Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Produk 6: Desain Grafis -->
+                <div class="product-card fade-in-up" data-category="jasa">
+                    <div class="wishlist-btn" data-product="Desain Grafis">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-image" style="background-image: url('https://files.catbox.moe/ruqipt.jpeg')">
+                        <button class="quick-view-btn" data-product="Desain Grafis">Lihat Cepat</button>
+                    </div>
+                    <div class="product-content">
+                        <h3>Desain Grafis</h3>
+                        <p>Jasa desain grafis untuk logo, brosur, banner, dan materi promosi lainnya dengan kualitas profesional.</p>
+                        
+                        <!-- Rating -->
+                        <div class="product-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(4.0/5 dari 78 ulasan)</span>
+                        </div>
+                        
+                        <!-- Stock Info -->
+                        <div class="stock-info">
+                            <span class="stock-available">Stok tersedia</span>
+                        </div>
+                        
+                        <div class="product-price">Rp 7.000</div>
+                        <a href="#" class="whatsapp-order-btn" data-product="Desain Grafis" data-price="7000" data-desc="Jasa desain grafis untuk logo, brosur, banner, dan materi promosi lainnya dengan kualitas profesional.">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Related Products -->
+            <div class="related-products">
+                <h3 class="related-products-title">Produk Terkait</h3>
+                <div class="products-grid" id="relatedProducts">
+                    <!-- Produk terkait akan dimuat di sini via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Klien Kami</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-content">
+                        "Bagus bet anjir gw bikin website top up di Rizz Store bedehh manteb pokonya recomend 10000% dah wajib cobaim"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SS</div>
+                        <div class="author-info">
+                            <h4>Sakti Store</h4>
+                            <p>Kang BBC Advance server</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-content">
+                        "Bot WhatsApp yang dia bikin tuh bener-bener ngebantu bisnis gue banget. Sekarang chat dari customer bisa auto ke-reply walaupun lagi di luar jam kerja."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DS</div>
+                        <div class="author-info">
+                            <h4>Diah Store</h4>
+                            <p>Pengusaha Fashion</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-content">
+                        "Pelayanan konsultasi pendidikan sangat membantu anak saya dalam persiapan ujian. Tutor yang profesional dan berpengalaman."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rina Sari</h4>
+                            <p>Orang Tua Siswa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pertanyaan Umum</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        <span>Bagaimana cara memesan layanan di RIZZ STORE?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Anda dapat memesan layanan dengan mengklik tombol "Pesan Sekarang" pada produk yang diinginkan, kemudian akan diarahkan ke WhatsApp untuk konfirmasi lebih lanjut.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        <span>Berapa lama waktu pengerjaan website profesional?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Waktu pengerjaan website profesional biasanya membutuhkan 5-10 hari kerja, tergantung kompleksitas dan fitur yang diminta. Kami akan memberikan timeline yang lebih detail setelah diskusi kebutuhan.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        <span>Apakah ada garansi untuk produk yang sudah dibeli?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, kami memberikan garansi untuk semua produk kami. Untuk website dan bot, kami memberikan garansi pemeliharaan selama 30 hari. Untuk konsultasi pendidikan, kami memberikan jaminan kepuasan atau uang kembali.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        <span>Bagaimana metode pembayaran yang tersedia?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Kami menerima pembayaran melalui transfer bank (BCA, Mandiri, BRI, BNI), e-wallet (OVO, Gopay, Dana), dan QRIS. Pembayaran dapat dilakukan secara penuh atau dengan sistem DP 50% diawal dan pelunasan setelah produk selesai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Alamat</h3>
+                            <p>Jalan Olympus no 1 mars</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telepon</h3>
+                            <p>+6282130455080</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>maunanya@chataja.cok</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Jam Operasional</h3>
+                            <p>Senin - Jumat: 09:00 - 00:00</p>
+                            <p>Sabtu: 09:00 - 15:00</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Form kontak dihapus sesuai permintaan -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RIZZ STORE</h3>
+                    <p>Toko online terpercaya untuk berbagai layanan digital berkualitas dengan harga terjangkau.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <p><i class="fas fa-envelope"></i> rizkyaimanf001@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +62 812-3456-7890</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Tinggal di mars</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Link Cepat</h3>
+                    <a href="#home">Beranda</a>
+                    <a href="#products">Produk</a>
+                    <a href="#testimonials">Testimoni</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Jam Operasional</h3>
+                    <p>Senin - Jumat: 09:00 - 00:00</p>
+                    <p>Sabtu: 09:00 - 15:00</p>
+                    <p>Minggu: Tutup</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RIZZ STORE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
